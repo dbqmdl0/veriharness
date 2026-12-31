@@ -114,4 +114,4 @@ Total deterministic verification overhead across all 20 cases: **~1.8 ms** (< 0.
 
 ## Author & License
 
-Created by `{{AUTHOR_DISPLAY_NAME}}` (`dbqmdl0`). Released under the [MIT License](LICENSE).
+Created by `dbqmdl0`. Released under the [MIT License](LICENSE).
