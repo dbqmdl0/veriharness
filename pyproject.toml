@@ -24,6 +24,12 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
 ]
 
+[project.urls]
+Homepage = "https://github.com/dbqmdl0/veriharness"
+Documentation = "https://dbqmdl0.github.io/veriharness/"
+Repository = "https://github.com/dbqmdl0/veriharness"
+Issues = "https://github.com/dbqmdl0/veriharness/issues"
+
 [project.scripts]
 veriharness = "veriharness.cli:main"
 
