@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "veriharness": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "veriharness.cli",
+        "mcp-serve",
+        "--db",
+        "./veriharness_ledger.db"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

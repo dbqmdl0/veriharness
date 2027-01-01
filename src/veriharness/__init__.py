@@ -1,7 +1,7 @@
 """VeriHarness: Deterministic-first verification harness for production AI agents."""
 from __future__ import annotations
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 from .chaos import ChaosEvalSuite
 from .contracts import BatchResult, ContractGate, DecimalRule, FieldRule, ValidationError

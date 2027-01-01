@@ -153,7 +153,16 @@ Drop into Claude Desktop or Cursor (`claude_desktop_config.json` / `.cursor/mcp.
 
 ---
 
-## Honest Scope & Trade-offs (v0.3)
+## Google Antigravity Plugin Bundle & MCP Apps (`ui://`) (v0.4)
+
+VeriHarness ships a native **Google Antigravity Plugin** under [`.agents/plugins/veriharness/`](.agents/plugins/veriharness/) (`plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, `skills/veriharness-guard/SKILL.md`) plus **MCP Apps (`io.modelcontextprotocol/ui`)** support in `MCPStdioServer`:
+
+- Exposes `ui://veriharness/approval-board` and `ui://veriharness/chaos-report` (`text/html;profile=mcp-app`) for interactive rendering inside Antigravity App.
+- Returns both plain-text `content` and `structuredContent` so CLI, Claude Desktop, and Cursor clients work seamlessly without UI iframes.
+
+---
+
+## Honest Scope & Trade-offs (v0.4)
 
 - **SQLite WAL + WORM export included:** Use `ApprovalLedger` for in-memory tests or `PersistentApprovalLedger(db_path)` for durable SQLite WAL storage with `export_worm_bundle()` SHA-256 root digests. Multi-region high-throughput clusters can swap the storage layer behind the same single-write-path contract.
 - **Not a replacement for model security or IAM:** Deterministic harnesses shrink the blast radius of hallucinations, rounding drift, and broken workflows, but must be paired with network sandboxing, OAuth/OIDC identity verification, and least-privilege infrastructure IAM.
