@@ -105,13 +105,34 @@ Total deterministic verification overhead across all 20 cases: **~1.8 ms** (< 0.
 
 ---
 
-## Honest Scope & Trade-offs (v0.1)
+## Drop-In `@guarded_tool` Decorator & OpenAI/Anthropic/MCP Adapters (v0.2)
 
-- **In-memory reference store:** `ApprovalLedger` v0.1 stores state in memory to keep zero external dependencies for unit tests, demos, and embedded harnesses. Production deployments should persist `AuditEvent` and `Proposal` records to Postgres, DynamoDB, or an append-only WORM store behind the same single-write-path contract.
+Wrap any Python tool function in 5 lines and export schemas directly for OpenAI Tool Calling, Anthropic Tool Use, or MCP:
+
+```python
+from veriharness import ApprovalLedger, ContractGate, dispatch_tool_call, guarded_tool
+
+@guarded_tool(risk_tier="propose_only", gate=gate, ledger=ledger)
+def transfer_funds(args: dict) -> dict: ...
+
+openai_tool = transfer_funds.to_openai_schema()
+anthropic_tool = transfer_funds.to_anthropic_schema()
+resp = dispatch_tool_call({"transfer_funds": transfer_funds}, llm_tool_call, actor="agent.treasury", resource_id="WIRE-1")
+```
+
+## Interactive 3-Minute Chaos Playground (`docs/index.html`)
+
+Open [`docs/index.html`](docs/index.html) (or enable GitHub Pages on `/docs`) to run all **20 adversarial chaos attacks** in-browser with zero installation and compare **Naive Agent (0/20 blocked)** vs **VeriHarness (20/20 blocked)**.
+
+---
+
+## Honest Scope & Trade-offs (v0.2)
+
+- **In-memory reference store:** `ApprovalLedger` stores state in memory by default to keep zero external dependencies for unit tests, demos, and embedded harnesses. Production deployments should persist `AuditEvent` and `Proposal` records to Postgres, DynamoDB, or an append-only WORM store behind the same single-write-path contract.
 - **Not a replacement for model security or IAM:** Deterministic harnesses shrink the blast radius of hallucinations, rounding drift, and broken workflows, but must be paired with network sandboxing, OAuth/OIDC identity verification, and least-privilege infrastructure IAM.
 
 ---
 
 ## Author & License
 
-Created by `dbqmdl0`. Released under the [MIT License](LICENSE).
+Created by `dbqmdl0`. Released under the [MIT License](LICENSE). See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
