@@ -3,11 +3,12 @@ from __future__ import annotations
 
 from .chaos import ChaosEvalSuite
 from .contracts import BatchResult, ContractGate, DecimalRule, FieldRule, ValidationError
+from .decorators import GuardedTool, dispatch_tool_call, guarded_tool
 from .guards import ExtractionGuard, GuardResult
 from .ledger import ApprovalLedger, AuditEvent, LedgerError, Proposal, ProposalStatus
 from .mcp_adapter import MCPToolRegistry, ToolResponse
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "ApprovalLedger",
@@ -19,6 +20,7 @@ __all__ = [
     "ExtractionGuard",
     "FieldRule",
     "GuardResult",
+    "GuardedTool",
     "LedgerError",
     "MCPToolRegistry",
     "Proposal",
@@ -26,4 +28,6 @@ __all__ = [
     "ToolResponse",
     "ValidationError",
     "__version__",
+    "dispatch_tool_call",
+    "guarded_tool",
 ]
