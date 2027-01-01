@@ -126,9 +126,36 @@ Open [`docs/index.html`](docs/index.html) (or enable GitHub Pages on `/docs`) to
 
 ---
 
-## Honest Scope & Trade-offs (v0.2)
+## Persistent SQLite WAL Ledger & Live MCP Server (v0.3)
 
-- **In-memory reference store:** `ApprovalLedger` stores state in memory by default to keep zero external dependencies for unit tests, demos, and embedded harnesses. Production deployments should persist `AuditEvent` and `Proposal` records to Postgres, DynamoDB, or an append-only WORM store behind the same single-write-path contract.
+Run VeriHarness directly as a zero-dependency **Model Context Protocol (MCP) JSON-RPC 2.0 stdio server** backed by a persistent SQLite WAL audit ledger (`PersistentApprovalLedger`):
+
+```bash
+# Start a fail-closed MCP server backed by SQLite WAL
+PYTHONPATH=src python3 -m veriharness.cli mcp-serve --db ./veriharness.db
+
+# Verify SHA-256 hash-chain integrity on disk (exits 1 if tampered)
+PYTHONPATH=src python3 -m veriharness.cli verify-db --db ./veriharness.db
+```
+
+Drop into Claude Desktop or Cursor (`claude_desktop_config.json` / `.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "veriharness": {
+      "command": "python3",
+      "args": ["-m", "veriharness.cli", "mcp-serve", "--db", "./veriharness.db"]
+    }
+  }
+}
+```
+
+---
+
+## Honest Scope & Trade-offs (v0.3)
+
+- **SQLite WAL + WORM export included:** Use `ApprovalLedger` for in-memory tests or `PersistentApprovalLedger(db_path)` for durable SQLite WAL storage with `export_worm_bundle()` SHA-256 root digests. Multi-region high-throughput clusters can swap the storage layer behind the same single-write-path contract.
 - **Not a replacement for model security or IAM:** Deterministic harnesses shrink the blast radius of hallucinations, rounding drift, and broken workflows, but must be paired with network sandboxing, OAuth/OIDC identity verification, and least-privilege infrastructure IAM.
 
 ---

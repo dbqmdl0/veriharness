@@ -2,6 +2,12 @@
 
 All notable changes to `veriharness` will be documented in this file.
 
+## [0.3.0] - 2027-01-01
+### Added
+- `PersistentApprovalLedger` (`veriharness.sqlite_ledger`): drop-in SQLite WAL-backed ledger with disk-verified SHA-256 hash chain and `export_worm_bundle()` compliance export (zero third-party dependencies).
+- `MCPStdioServer` & `build_default_mcp_server()` (`veriharness.mcp_server`): standards-compliant Model Context Protocol (JSON-RPC 2.0 over stdio) server for Claude Desktop, Cursor, and MCP clients.
+- CLI commands `veriharness mcp-serve [--db path]` and `veriharness verify-db --db path`.
+
 ## [0.2.0] - 2027-01-01
 ### Added
 - `@guarded_tool` decorator and `GuardedTool` wrapper (`veriharness.decorators`) with zero third-party dependencies.

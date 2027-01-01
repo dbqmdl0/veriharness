@@ -58,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("demo", help="Run an end-to-end MCP -> ContractGate -> ApprovalLedger demo")
     sub.add_parser("version", help="Print package version")
 
+    p_mcp = sub.add_parser("mcp-serve", help="Run the zero-dependency MCP JSON-RPC 2.0 stdio server")
+    p_mcp.add_argument("--db", default=None, help="Optional SQLite WAL database path for PersistentApprovalLedger")
+
+    p_vdb = sub.add_parser("verify-db", help="Verify SHA-256 audit chain integrity of a SQLite PersistentApprovalLedger")
+    p_vdb.add_argument("--db", required=True, help="Path to SQLite WAL ledger database")
+
     args = ap.parse_args(argv)
     if args.cmd == "version":
         print(f"veriharness {__version__}")
@@ -72,6 +78,26 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(format_markdown(report))
         return 0 if report["harness_blocked"] == report["total_cases"] else 1
+    if args.cmd == "mcp-serve":
+        from .mcp_server import build_default_mcp_server
+
+        server, ledger = build_default_mcp_server(db_path=args.db)
+        try:
+            server.serve()
+        finally:
+            if hasattr(ledger, "close"):
+                ledger.close()
+        return 0
+    if args.cmd == "verify-db":
+        from .sqlite_ledger import PersistentApprovalLedger
+
+        ledger = PersistentApprovalLedger(args.db)
+        try:
+            bundle = ledger.export_worm_bundle()
+            print(json.dumps({k: v for k, v in bundle.items() if k != "events"}, indent=2))
+            return 0 if bundle["chain_verified"] else 1
+        finally:
+            ledger.close()
     return 1
 
 
