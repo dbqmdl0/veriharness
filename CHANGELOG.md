@@ -2,6 +2,11 @@
 
 All notable changes to `veriharness` will be documented in this file.
 
+## [0.4.0] - 2027-01-01
+### Added
+- **MCP Apps (`io.modelcontextprotocol/ui`, SEP-1865) support** in `MCPStdioServer`: advertises UI extension capability, exposes `ui://veriharness/approval-board` and `ui://veriharness/chaos-report` (`text/html;profile=mcp-app`) via `resources/list` and `resources/read`, and returns `structuredContent` alongside plain-text `content` for full backward compatibility with non-UI MCP clients.
+- **Native Google Antigravity Plugin Bundle** under `.agents/plugins/veriharness/` (`plugin.json`, `mcp_config.json`, `rules/AGENTS.md`, `skills/veriharness-guard/SKILL.md`).
+
 ## [0.3.0] - 2027-01-01
 ### Added
 - `PersistentApprovalLedger` (`veriharness.sqlite_ledger`): drop-in SQLite WAL-backed ledger with disk-verified SHA-256 hash chain and `export_worm_bundle()` compliance export (zero third-party dependencies).

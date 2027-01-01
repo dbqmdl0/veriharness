@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "veriharness"
-version = "0.3.0"
+version = "0.4.0"
 description = "Deterministic-first verification guards, immutable approval ledgers, and chaos evaluation suites for production AI agents."
 readme = "README.md"
 license = { text = "MIT" }
